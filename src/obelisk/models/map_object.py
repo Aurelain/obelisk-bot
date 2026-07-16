@@ -56,6 +56,9 @@ class MapObjectRecord(BaseModel):
 
     source_path: str
 
+    # Dwelling
+    bonus_growth: int | None = None
+
 
 class MapObjectExtractionResult(BaseModel):
     """All map-object rows produced from a single patch extract."""

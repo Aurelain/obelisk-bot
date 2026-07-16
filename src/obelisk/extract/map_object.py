@@ -110,6 +110,14 @@ def _build_map_object(
     desc_sid = f"{eid}_description" if f"{eid}_description" in has_name_sid else None
     narr_sid = f"{eid}_narrativeDescription" if f"{eid}_narrativeDescription" in has_name_sid else None
 
+    bonus_growth = None
+    for i, bonus in enumerate(raw.get("bonuses") or ()):
+        if isinstance(bonus, dict):
+            bonus_type = bonus.get("type")
+            if bonus_type == "cityUnitsIncrementFromBarrack":
+                parameters = tuple(str(p) for p in (bonus.get("parameters") or ()))
+                bonus_growth = int(parameters[1]) or None
+
     return MapObjectRecord(
         id=eid,
         category=category,
@@ -127,6 +135,7 @@ def _build_map_object(
         resource_name=raw.get("resName") if isinstance(raw.get("resName"), str) else None,
         resource_value=_maybe_int(raw.get("resValue")),
         source_path=source_path,
+        bonus_growth=bonus_growth,
     )
 
 
