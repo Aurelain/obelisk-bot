@@ -56,6 +56,7 @@ def emit_map_object_page(
         "resource_value": obj.resource_value,
         "source_path": obj.source_path,
         "bonus_growth": obj.bonus_growth,
+        "units_weekly": obj.units_weekly,
     }
 
     blocks: list[str] = [

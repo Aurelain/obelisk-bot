@@ -76,6 +76,29 @@ def _build_guard_units(raw: Any) -> tuple[str, ...]:
             continue
     return tuple(out)
 
+# Retrieves the numeric value from `bonuses[0].parameters[1]`
+def _get_bonus_growth(bonuses: Any) -> int | None:
+    if not isinstance(bonuses, list):
+        return None
+    for i, bonus in enumerate(bonuses):
+        if isinstance(bonus, dict):
+            bonus_type = bonus.get("type")
+            if bonus_type == "cityUnitsIncrementFromBarrack":
+                parameters = tuple(str(p) for p in (bonus.get("parameters") or ()))
+                return int(parameters[1]) or None
+    return None
+
+# Retrieves the numeric value from `unitsData.units[0].weeklyIncrement`
+def _get_weekly_increment(units_data: Any) -> int | None:
+    if not isinstance(units_data, dict):
+        return None
+    units = units_data.get("units")
+    if not isinstance(units, list):
+        return None
+    for i, entry in enumerate(units):
+        if isinstance(entry, dict):
+            return int(entry.get("weeklyIncrement")) or None
+    return None
 
 def _maybe_int(v: Any) -> int | None:
     if isinstance(v, bool):  # bool is subclass of int — exclude
@@ -110,14 +133,6 @@ def _build_map_object(
     desc_sid = f"{eid}_description" if f"{eid}_description" in has_name_sid else None
     narr_sid = f"{eid}_narrativeDescription" if f"{eid}_narrativeDescription" in has_name_sid else None
 
-    bonus_growth = None
-    for i, bonus in enumerate(raw.get("bonuses") or ()):
-        if isinstance(bonus, dict):
-            bonus_type = bonus.get("type")
-            if bonus_type == "cityUnitsIncrementFromBarrack":
-                parameters = tuple(str(p) for p in (bonus.get("parameters") or ()))
-                bonus_growth = int(parameters[1]) or None
-
     return MapObjectRecord(
         id=eid,
         category=category,
@@ -135,7 +150,8 @@ def _build_map_object(
         resource_name=raw.get("resName") if isinstance(raw.get("resName"), str) else None,
         resource_value=_maybe_int(raw.get("resValue")),
         source_path=source_path,
-        bonus_growth=bonus_growth,
+        bonus_growth=_get_bonus_growth(raw.get("bonuses")),
+        units_weekly=_get_weekly_increment(raw.get("unitsData")),
     )
 
 

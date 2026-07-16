@@ -58,6 +58,7 @@ class MapObjectRecord(BaseModel):
 
     # Dwelling
     bonus_growth: int | None = None
+    units_weekly: int | None = None
 
 
 class MapObjectExtractionResult(BaseModel):
