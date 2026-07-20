@@ -34,8 +34,8 @@ treatment.
 | resource_name = String
 | resource_value = Integer
 | units_hire_sid = String
-| bonus_growth = Integer
 | units_weekly = Integer
+| bonus_growth = Integer
 | source_path = String
 }}
 
@@ -68,8 +68,8 @@ treatment.
 
 <!-- Hiring -->
 | units_hire_sid = String
-| bonus_growth = Integer
 | units_weekly = Integer
+| bonus_growth = Integer
 
 | source_path = String           <!-- e.g. DB/objects_logic/res_mines/mines.json -->
 }}
@@ -123,8 +123,8 @@ The <code>source_path</code> column on every row points editors at the source JS
 | resource_name = {{{resource_name|}}}
 | resource_value = {{{resource_value|}}}
 | units_hire_sid = {{{units_hire_sid|}}}
-| bonus_growth = {{{bonus_growth|}}}
 | units_weekly = {{{units_weekly|}}}
+| bonus_growth = {{{bonus_growth|}}}
 | source_path = {{{source_path|}}}
 }}
 Created <code>MapObject</code> entry: <code>{{{id|}}}</code></includeonly>

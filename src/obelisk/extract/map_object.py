@@ -76,26 +76,31 @@ def _build_guard_units(raw: Any) -> tuple[str, ...]:
             continue
     return tuple(out)
 
-def _get_bonus_parameters(bonuses: Any, bonus_type: str) -> tuple[str, ...] | None:
-    """Finds a bonus by type and returns its parameters as a tuple of strings."""
+def _get_weekly_unit(units_data: Any) -> tuple[str | None, int | None]:
+    if not isinstance(units_data, dict):
+        return None, None
+    units = units_data.get("units")
+    if not isinstance(units, list) or not units:
+        return None, None
+    first_unit = units[0]
+    if not isinstance(first_unit, dict):
+        return None, None
+    weekly_increment = first_unit.get("weeklyIncrement")
+    if weekly_increment is not None:
+        weekly_increment = int(weekly_increment)
+    sids = first_unit.get("sids")
+    weekly_sid = None
+    if isinstance(sids, list) and sids:
+        weekly_sid = str(sids[0])
+    return weekly_sid, weekly_increment
+
+def _get_bonus_growth(bonuses: Any) -> int | None:
     if not isinstance(bonuses, list):
         return None
     for bonus in bonuses:
-        if isinstance(bonus, dict) and bonus.get("type") == bonus_type:
-            raw_params = bonus.get("parameters") or ()
-            return tuple(str(p) for p in raw_params)
-    return None
-
-# Retrieves the numeric value from `unitsData.units[0].weeklyIncrement`
-def _get_weekly_increment(units_data: Any) -> int | None:
-    if not isinstance(units_data, dict):
-        return None
-    units = units_data.get("units")
-    if not isinstance(units, list):
-        return None
-    for i, entry in enumerate(units):
-        if isinstance(entry, dict):
-            return int(entry.get("weeklyIncrement")) or None
+        if isinstance(bonus, dict) and bonus.get("type") == "cityUnitsIncrementFromBarrack":
+            parameters = tuple(str(p) for p in (bonus.get("parameters") or ()))
+            return int(parameters[1]) or None
     return None
 
 def _maybe_int(v: Any) -> int | None:
@@ -131,9 +136,7 @@ def _build_map_object(
     desc_sid = f"{eid}_description" if f"{eid}_description" in has_name_sid else None
     narr_sid = f"{eid}_narrativeDescription" if f"{eid}_narrativeDescription" in has_name_sid else None
 
-    barrack = _get_bonus_parameters(raw.get("bonuses"), "cityUnitsIncrementFromBarrack")
-    units_hire_sid = barrack[0] if (barrack and len(barrack) > 0) else None
-    bonus_growth = int(barrack[1]) if (barrack and len(barrack) > 1) else None
+    units_hire_sid, units_weekly = _get_weekly_unit(raw.get("unitsData"))
 
     return MapObjectRecord(
         id=eid,
@@ -152,8 +155,8 @@ def _build_map_object(
         resource_name=raw.get("resName") if isinstance(raw.get("resName"), str) else None,
         resource_value=_maybe_int(raw.get("resValue")),
         units_hire_sid=units_hire_sid,
-        bonus_growth=bonus_growth,
-        units_weekly=_get_weekly_increment(raw.get("unitsData")),
+        units_weekly=units_weekly,
+        bonus_growth=_get_bonus_growth(raw.get("bonuses")),
         source_path=source_path,
     )
 

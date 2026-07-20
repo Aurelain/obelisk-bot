@@ -56,8 +56,8 @@ class MapObjectRecord(BaseModel):
 
     # Dwelling
     units_hire_sid: Sid | None = None
-    bonus_growth: int | None = None
     units_weekly: int | None = None
+    bonus_growth: int | None = None
 
     source_path: str
 
