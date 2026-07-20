@@ -28,6 +28,9 @@ _MAP_OBJECT_FIELD_ORDER: tuple[str, ...] = (
     "guard_units",
     "fraction", "tier",
     "resource_name", "resource_value",
+    "units_hire_sid",
+    "bonus_growth",
+    "units_weekly",
     "source_path",
 )
 
@@ -54,9 +57,10 @@ def emit_map_object_page(
         "tier": obj.tier,
         "resource_name": obj.resource_name,
         "resource_value": obj.resource_value,
-        "source_path": obj.source_path,
+        "units_hire_sid": obj.units_hire_sid,
         "bonus_growth": obj.bonus_growth,
         "units_weekly": obj.units_weekly,
+        "source_path": obj.source_path,
     }
 
     blocks: list[str] = [

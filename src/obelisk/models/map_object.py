@@ -54,11 +54,13 @@ class MapObjectRecord(BaseModel):
     resource_name: str | None = None   # res_mines / res producing-resource
     resource_value: int | None = None  # res_mines daily production amount
 
-    source_path: str
-
     # Dwelling
+    units_hire_sid: Sid | None = None
     bonus_growth: int | None = None
     units_weekly: int | None = None
+
+    source_path: str
+
 
 
 class MapObjectExtractionResult(BaseModel):

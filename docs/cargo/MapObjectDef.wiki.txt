@@ -33,6 +33,9 @@ treatment.
 | tier = Integer
 | resource_name = String
 | resource_value = Integer
+| units_hire_sid = String
+| bonus_growth = Integer
+| units_weekly = Integer
 | source_path = String
 }}
 
@@ -62,6 +65,11 @@ treatment.
 | tier = Integer                 <!-- hires tier (1-7) -->
 | resource_name = String         <!-- res_mines / res producing-resource -->
 | resource_value = Integer       <!-- res_mines daily production amount -->
+
+<!-- Hiring -->
+| units_hire_sid = String
+| bonus_growth = Integer
+| units_weekly = Integer
 
 | source_path = String           <!-- e.g. DB/objects_logic/res_mines/mines.json -->
 }}
@@ -114,6 +122,9 @@ The <code>source_path</code> column on every row points editors at the source JS
 | tier = {{{tier|}}}
 | resource_name = {{{resource_name|}}}
 | resource_value = {{{resource_value|}}}
+| units_hire_sid = {{{units_hire_sid|}}}
+| bonus_growth = {{{bonus_growth|}}}
+| units_weekly = {{{units_weekly|}}}
 | source_path = {{{source_path|}}}
 }}
 Created <code>MapObject</code> entry: <code>{{{id|}}}</code></includeonly>
